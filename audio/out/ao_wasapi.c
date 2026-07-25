@@ -458,6 +458,11 @@ static int thread_control(struct ao *ao, enum aocontrol cmd, void *arg)
         talloc_free(title);
 
         return CONTROL_ERROR;
+    case AOCONTROL_GET_MAX_VOLUME: {
+        float* vol = arg;
+        *vol = 100;
+        return CONTROL_OK;
+    }
     }
 
     return state->share_mode == AUDCLNT_SHAREMODE_EXCLUSIVE ?

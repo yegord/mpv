@@ -728,6 +728,12 @@ static int control(struct ao *ao, enum aocontrol cmd, void *arg)
         return CONTROL_OK;
     }
 
+    case AOCONTROL_GET_MAX_VOLUME: {
+        float *vol = arg;
+        *vol = FLT_MAX;
+        return CONTROL_OK;
+    }
+
     case AOCONTROL_UPDATE_STREAM_TITLE: {
         char *title = (char *)arg;
         pa_threaded_mainloop_lock(priv->mainloop);

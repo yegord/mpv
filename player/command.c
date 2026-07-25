@@ -1780,13 +1780,18 @@ static int mp_property_ao_volume(void *ctx, struct m_property *prop,
             return M_PROPERTY_UNAVAILABLE;
         return M_PROPERTY_OK;
     }
-    case M_PROPERTY_GET_TYPE:
+    case M_PROPERTY_GET_TYPE: {
+        float max;
+        if (ao_control(ao, AOCONTROL_GET_MAX_VOLUME, &max) != CONTROL_OK)
+            return M_PROPERTY_UNAVAILABLE;
+
         *(struct m_option *)arg = (struct m_option){
             .type = CONF_TYPE_FLOAT,
             .min = 0,
-            .max = mpctx->opts->ao_volume_max,
+            .max = fminf(max, mpctx->opts->ao_volume_max),
         };
         return M_PROPERTY_OK;
+    }
     case M_PROPERTY_PRINT: {
         float vol = 0;
         if (ao_control(ao, AOCONTROL_GET_VOLUME, &vol) != CONTROL_OK)

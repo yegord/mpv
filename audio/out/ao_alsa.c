@@ -217,6 +217,11 @@ static int control(struct ao *ao, enum aocontrol cmd, void *arg)
         snd_mixer_close(handle);
         return CONTROL_OK;
     }
+    case AOCONTROL_GET_MAX_VOLUME: {
+        float *vol = arg;
+        *vol = 100;
+        return CONTROL_OK;
+    }
 
     } //end switch
     return CONTROL_UNKNOWN;

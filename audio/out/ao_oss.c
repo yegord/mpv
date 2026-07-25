@@ -284,6 +284,9 @@ static int control(struct ao *ao, enum aocontrol cmd, void *arg)
             return CONTROL_ERROR;
         }
         return CONTROL_OK;
+    case AOCONTROL_GET_MAX_VOLUME:
+        *vol = 100;
+        return CONTROL_OK;
     }
 
     return CONTROL_UNKNOWN;

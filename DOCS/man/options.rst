@@ -2181,7 +2181,7 @@ Audio
     See also: ``--volume``.
 
 ``--ao-volume-max=<100.0-1000.0>``
-    Set the maximum audio output volume in percent (default: 100). This limits
+    Set the maximum audio output volume in percent (default: 333). This limits
     the maximum value accepted by the ``ao-volume`` property.
 
     Support for values above 100 depends on the selected audio output.

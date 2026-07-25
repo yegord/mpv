@@ -224,6 +224,9 @@ static int control(struct ao *ao, enum aocontrol cmd, void *arg)
             return CONTROL_FALSE;
         sio_setvol(p->hdl, *vol * SIO_MAXVOL / 100);
         break;
+    case AO_CONTROL_GET_MAX_VOLUME:
+        *vol = 100;
+        break;
     default:
         return CONTROL_UNKNOWN;
     }

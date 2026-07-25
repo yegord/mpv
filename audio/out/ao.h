@@ -29,6 +29,7 @@ enum aocontrol {
     // _VOLUME commands take a pointer to float for input/output.
     AOCONTROL_GET_VOLUME,
     AOCONTROL_SET_VOLUME,
+    AOCONTROL_GET_MAX_VOLUME,
     // _MUTE commands take a pointer to bool
     AOCONTROL_GET_MUTE,
     AOCONTROL_SET_MUTE,

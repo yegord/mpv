@@ -186,6 +186,9 @@ static int control(struct ao *ao, enum aocontrol cmd, void *arg)
     case AOCONTROL_GET_VOLUME:
         *(float*)arg = [p->renderer volume] * 100;
         return CONTROL_OK;
+    case AOCONTROL_GET_MAX_VOLUME:
+        *(float*)arg = 100;
+        return CONTROL_OK;
     case AOCONTROL_SET_MUTE:
         [p->renderer setMuted:*(bool*)arg];
         return CONTROL_OK;

@@ -723,6 +723,11 @@ static int control(struct ao *ao, enum aocontrol cmd, void *arg)
             *muted = p->muted;
             return CONTROL_OK;
         }
+        case AOCONTROL_GET_MAX_VOLUME: {
+            float* vol = arg;
+            *vol = FLT_MAX;
+            return CONTROL_OK;
+        }
         case AOCONTROL_SET_VOLUME:
         case AOCONTROL_SET_MUTE:
         case AOCONTROL_UPDATE_STREAM_TITLE: {

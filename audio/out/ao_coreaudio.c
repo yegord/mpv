@@ -132,6 +132,11 @@ static int control(struct ao *ao, enum aocontrol cmd, void *arg)
         return get_volume(ao, arg);
     case AOCONTROL_SET_VOLUME:
         return set_volume(ao, arg);
+    case AOCONTROL_GET_MAX_VOLUME: {
+        float* vol = arg;
+        *vol = 100;
+        return CONTROL_OK;
+    }
     }
     return CONTROL_UNKNOWN;
 }
