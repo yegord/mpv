@@ -1784,7 +1784,7 @@ static int mp_property_ao_volume(void *ctx, struct m_property *prop,
         *(struct m_option *)arg = (struct m_option){
             .type = CONF_TYPE_FLOAT,
             .min = 0,
-            .max = 100,
+            .max = mpctx->opts->ao_volume_max,
         };
         return M_PROPERTY_OK;
     case M_PROPERTY_PRINT: {

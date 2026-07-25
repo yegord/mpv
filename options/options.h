@@ -211,6 +211,7 @@ typedef struct MPOpts {
     float softvol_gain;
     float softvol_gain_min;
     float softvol_gain_max;
+    float ao_volume_max;
     int gapless_audio;
 
     mp_vo_opts *vo;
